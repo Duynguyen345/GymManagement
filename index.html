@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymPro – Hệ thống quản lý phòng gym</title>
+  <meta name="description" content="Phần mềm quản lý phòng gym chuyên nghiệp – Quản lý thành viên, lớp học, huấn luyện viên và tài chính một cách hiệu quả." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/members.css" />
+  <link rel="stylesheet" href="styles/modal.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-dumbbell"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">GymPro</span>
+          <span class="logo-sub">Management</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Tổng quan</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <div class="nav-section-label">Quản lý</div>
+      <a href="#" class="nav-item" data-page="members">
+        <span class="nav-icon"><i class="fas fa-users"></i></span>
+        <span class="nav-label">Thành viên</span>
+        <span class="nav-badge" id="badge-members">0</span>
+      </a>
+      <a href="#" class="nav-item" data-page="packages">
+        <span class="nav-icon"><i class="fas fa-box-open"></i></span>
+        <span class="nav-label">Gói tập</span>
+      </a>
+      <a href="#" class="nav-item" data-page="classes">
+        <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+        <span class="nav-label">Lớp học</span>
+      </a>
+      <a href="#" class="nav-item" data-page="trainers">
+        <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
+        <span class="nav-label">Huấn luyện viên</span>
+      </a>
+
+      <div class="nav-section-label">Vận hành</div>
+      <a href="#" class="nav-item" data-page="finance">
+        <span class="nav-icon"><i class="fas fa-wallet"></i></span>
+        <span class="nav-label">Tài chính</span>
+      </a>
+      <a href="#" class="nav-item" data-page="equipment">
+        <span class="nav-icon"><i class="fas fa-tools"></i></span>
+        <span class="nav-label">Thiết bị</span>
+        <span class="nav-badge warning" id="badge-equipment">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <div class="user-name">Admin</div>
+          <div class="user-role">Quản trị viên</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Tìm kiếm..." id="globalSearch" />
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Thông báo">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <button class="icon-btn" title="Cài đặt">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content" id="pageContent">
+      <!-- Pages will be injected here by JS -->
+    </div>
+  </main>
+
+  <!-- Global Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="scripts/data.js"></script>
+  <script src="scripts/dashboard.js"></script>
+  <script src="scripts/members.js"></script>
+  <script src="scripts/packages.js"></script>
+  <script src="scripts/classes.js"></script>
+  <script src="scripts/trainers.js"></script>
+  <script src="scripts/finance.js"></script>
+  <script src="scripts/equipment.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
