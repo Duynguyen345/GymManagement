@@ -110,9 +110,14 @@ function initSidebar() {
 }
 
 // ---- Init App ----
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   DB.seed();
   initSidebar();
+
+  if (typeof DB.fetchMembers === 'function') {
+    await DB.fetchMembers();
+  }
+
   navigateTo('dashboard');
 
   document.getElementById('modalClose').addEventListener('click', closeModal);

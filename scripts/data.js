@@ -73,6 +73,8 @@ const SEED_EQUIPMENT = [
   { id: 'eq008', name: 'Máy đẩy chân Leg Press', category: 'Strength', quantity: 2, status: 'needs_maintenance', purchaseDate: '2022-08-20', lastMaintenance: '2024-08-20', nextMaintenance: '2025-02-20', notes: 'Cần tra dầu và siết ốc' },
 ];
 
+let _apiMembers = null;
+
 // ---- DB Operations ----
 const DB = {
   get(key) {
@@ -92,16 +94,42 @@ const DB = {
     if (!localStorage.getItem(DB_KEYS.equipment)) DB.set(DB_KEYS.equipment, SEED_EQUIPMENT);
   },
 
+  async fetchMembers() {
+    try {
+      const res = await fetch('http://localhost:3000/api/members');
+      if (res.ok) {
+        const json = await res.json();
+        _apiMembers = json.data;
+        DB.set(DB_KEYS.members, _apiMembers);
+      }
+    } catch (e) {
+      console.error('Không thể kết nối API members, sử dụng dữ liệu local:', e);
+    }
+  },
+
   // Members
-  getMembers() { return DB.get(DB_KEYS.members); },
+  getMembers() { return _apiMembers || DB.get(DB_KEYS.members); },
   saveMember(member) {
     const list = DB.getMembers();
     const idx = list.findIndex(m => m.id === member.id);
-    if (idx >= 0) list[idx] = member; else list.push(member);
+    const isUpdate = idx >= 0;
+    if (isUpdate) list[idx] = member; else list.push(member);
+    _apiMembers = list; // Optimistic update
     DB.set(DB_KEYS.members, list);
+
+    fetch('http://localhost:3000/api/members' + (isUpdate ? '/' + member.id : ''), {
+      method: isUpdate ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(member)
+    }).catch(e => console.error('Lỗi khi gọi API lưu member:', e));
   },
   deleteMember(id) {
-    DB.set(DB_KEYS.members, DB.getMembers().filter(m => m.id !== id));
+    const list = DB.getMembers().filter(m => m.id !== id);
+    _apiMembers = list; // Optimistic update
+    DB.set(DB_KEYS.members, list);
+
+    fetch('http://localhost:3000/api/members/' + id, { method: 'DELETE' })
+      .catch(e => console.error('Lỗi khi gọi API xóa member:', e));
   },
 
   // Packages
